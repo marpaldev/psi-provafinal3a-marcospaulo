@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minha Estante</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+  <header>
+    <strong><a href="{{ url_for('acervo.estante') }}">Minha Estante</a></strong>
+    {% if session.get("usuario_nome") %}
+      <span>Olá, {{ session.get("usuario_nome") }}!</span>
+      <a href="{{ url_for('auth.logout') }}">Sair</a>
+    {% elif session.get("usuario_id") %}
+      <a href="{{ url_for('auth.logout') }}">Sair</a>
+    {% else %}
+      <a href="{{ url_for('auth.login') }}">Entrar</a>
+    {% endif %}
+  </header>
+
+  {% with mensagens = get_flashed_messages() %}
+    {% if mensagens %}
+      <ul class="avisos">
+        {% for mensagem in mensagens %}
+          <li>{{ mensagem }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  <main>
+    {% block conteudo %}{% endblock %}
+  </main>
+</body>
+</html>

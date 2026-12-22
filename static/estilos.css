@@ -1,0 +1,45 @@
+body {
+  font-family: system-ui, sans-serif;
+  margin: 0 auto;
+  max-width: 720px;
+  line-height: 1.5;
+  padding: 0 1rem 2rem;
+}
+
+header {
+  align-items: center;
+  border-bottom: 1px solid #ccc;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding: 1rem 0;
+}
+
+main {
+  padding-top: 1rem;
+}
+
+form p {
+  margin: 0.75rem 0;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+}
+
+input {
+  font-size: 1rem;
+  padding: 0.4rem;
+  width: 100%;
+}
+
+.avisos {
+  background: #fff3cd;
+  padding: 1rem 1.5rem;
+}
+
+.erro {
+  background: #f8d7da;
+  padding: 0.75rem;
+}
